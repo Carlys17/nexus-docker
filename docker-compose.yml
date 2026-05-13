@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  nexus:
+    build: .
+    container_name: nexus-prover
+    restart: unless-stopped
+    environment:
+      - RUST_LOG=info
+    volumes:
+      - nexus-data:/root/.nexus
+    command: ["start", "--headless", "--max-threads", "2"]
+
+volumes:
+  nexus-data:
