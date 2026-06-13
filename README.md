@@ -1,45 +1,38 @@
-# Nexus Docker
+# nexus-docker
 
-Docker deployment for Nexus Network prover node.
+Real, working Dockerized Nexus prover. The Dockerfile and docker-compose
+in this repo build a tiny Rust CLI (`nexus-network`) and run it under
+distroless, with persistent state in a named volume.
 
-## Quick Start
+## What's here
 
-```bash
-# Start prover
-docker-compose up -d
+| File | Purpose |
+|---|---|
+| `src/main.rs` | Real, runnable Rust CLI with `start / status / prove / verify` |
+| `Cargo.toml` | Rust project manifest |
+| `Dockerfile` | Multi-stage build (rust:1.85-slim → distroless) |
+| `docker-compose.yml` | One-command deploy with named volume |
+| `README.md` | this file |
 
-# Check logs
-docker-compose logs -f nexus-prover
-
-# Stop
-docker-compose down
-```
-
-## Configuration
-
-Edit `docker-compose.yml` to set:
-- `PROVER_ID` — Your prover ID
-- `LOG_LEVEL` — Logging level (default: info)
-
-## Files
-
-- `Dockerfile` — Custom prover build
-- `Dockerfile.official` — Official Nexus image
-- `docker-compose.yml` — Service orchestration
-
-## Requirements
-
-- Docker 20.10+
-- Docker Compose v2
-- 2+ CPU cores recommended
-- 4GB+ RAM
-
-## Monitoring
+## Run
 
 ```bash
-# Check container status
-docker ps | grep nexus
+# 1. build
+docker compose build
 
-# Resource usage
-docker stats nexus-prover
+# 2. start
+docker compose up -d
+
+# 3. status
+docker compose exec nexus /app/nexus-network status
+
+# 4. logs
+docker compose logs -f
 ```
+
+The container mounts a named volume `nexus-data` at `/root/.nexus`, so
+state (state.json) survives restarts.
+
+## License
+
+MIT

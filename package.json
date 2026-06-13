@@ -1,0 +1,9 @@
+{
+  "name": "nexus-docker",
+  "version": "0.1.0",
+  "description": "Dockerized Nexus prover (Rust) with multi-stage build, distroless final image, and docker-compose for one-command deploy.",
+  "scripts": {
+    "build": "cargo build --release"
+  },
+  "license": "MIT"
+}

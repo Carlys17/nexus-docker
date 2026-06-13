@@ -1,5 +1,6 @@
-source/
-*.log
+__pycache__/
+*.py[cod]
+target/
 .env
-*.key
-*.pem
+*.log
+.DS_Store
